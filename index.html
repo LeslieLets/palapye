@@ -550,15 +550,22 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding:12px 0 0;font-si
   function attendance(){ var a = []; try { a = JSON.parse(lsGet("pal.attendance") || "[]"); } catch(e){} return Array.isArray(a) ? a : []; }
   function people(){ var seen = {}, out = []; attendance().forEach(function(r){ if (!r || !r.name) return; var c = r.code || "", k = r.name + "|" + c; if (!seen[k]){ seen[k] = 1; out.push({ name: r.name, code: c }); } }); return out; }
   function recordFor(person){
-    var all = attendance(), rows = [];
-    ["day1", "day2", "day3"].forEach(function(k){
-      var D = DAYS[k], mine = all.filter(function(r){ return r && r.day === D.short && r.name === person.name && (r.code || "") === person.code; });
-      if (!mine.length){ rows.push({ key: k, D: D, signed: false }); return; }
-      // the sign-in that reached the facilitator counts, so its reference matches a line in the register
-      var got = mine.filter(function(r){ return r.sent; }), pick = got[0] || mine[0], when = String(pick.when || "");
-      rows.push({ key: k, D: D, signed: true, when: when, time: when.slice(-5), onDay: when.indexOf(dayDate(k)) === 0, sent: got.length > 0, inst: pick.council || "", ref: refOf(D.n, pick.code, pick.name, pick.council, when) });
+    var keys = ["day1", "day2", "day3"], onDay = { day1: [], day2: [], day3: [] }, off = { day1: [], day2: [], day3: [] };
+    attendance().forEach(function(r){
+      if (!r || r.name !== person.name || (r.code || "") !== person.code) return;
+      var when = String(r.when || ""), pressed = keys.filter(function(k){ return DAYS[k].short === r.day; })[0];
+      // a sign-in counts for the day on which it was made, whichever day's button was pressed (the register's rule)
+      var made = keys.filter(function(k){ return when.indexOf(dayDate(k)) === 0; })[0];
+      if (pressed) (made ? onDay[made] : off[pressed]).push({ r: r, pressed: pressed, when: when });
     });
-    return rows;
+    return keys.map(function(k){
+      var on = onDay[k].length > 0, list = on ? onDay[k] : off[k];
+      if (!list.length) return { key: k, D: DAYS[k], signed: false };
+      // the sign-in that reached the facilitator counts, so its reference matches a line in the register;
+      // the reference keeps the day whose button was pressed, because that is what the register line carries
+      var got = list.filter(function(x){ return x.r.sent; }), pick = got[0] || list[0];
+      return { key: k, D: DAYS[k], signed: true, when: pick.when, time: pick.when.slice(-5), onDay: on, sent: got.length > 0, inst: pick.r.council || "", ref: refOf(DAYS[pick.pressed].n, pick.r.code, pick.r.name, pick.r.council, pick.when) };
+    });
   }
   function proofSummary(rows){
     var on = rows.filter(function(r){ return r.signed && r.onDay; }).length, late = rows.filter(function(r){ return r.signed && !r.onDay; }).length;
