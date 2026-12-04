@@ -88,6 +88,16 @@ th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 .toc a{color:var(--ink)}
 footer{border-top:1px solid var(--line);margin-top:28px;padding:12px 0 0;font-size:12px;color:var(--stone);display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
 @media (prefers-reduced-motion: reduce){.toast{transition:none}}
+.att{border-top:1px solid var(--line)}
+.att-row{display:grid;grid-template-columns:minmax(104px,32%) 1fr;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.att-day b{display:block;color:var(--ink)}
+.att-day span{display:block;font-size:13px;color:var(--muted)}
+.att-what{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-width:0}
+.att-row.none .att-what{color:var(--muted)}
+.att .ref{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap;color:var(--muted)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border:1px solid var(--stone);color:var(--muted);white-space:nowrap}
+.pill.ok{border-color:var(--ok);color:var(--ok)}
+.pill.warn{border-color:var(--warn);color:var(--warn)}
 </style>
 </head>
 <body>
@@ -110,6 +120,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding:12px 0 0;font-si
       <a class="door" href="#post"><span class="n">3</span><div><strong>Day 3 post-assessment</strong><span>At the close on Day 3, with the same code, so your progress can be measured.</span><em>Start Day 3 test</em></div></a>
       <a class="door" href="#notes"><span class="n">4</span><div><strong>Notes for participants</strong><span>Choosing bankable projects, the types of bonds, the steps and terms for listing a bond, and how credit ratings work.</span><em>Read the notes</em></div></a>
       <a class="door wide" href="workbook.pdf" download="Palapye Hub Workshop - Participant Workbook.pdf"><span class="n">5</span><div><strong>Participant workbook (PDF)</strong><span>The full training material for the three days: programme, glossary, exercises, notes on bankable projects, bond types, listing and credit ratings, the Day 3 simulation, your action plan and the examination paper. 24 pages.</span><em>Download the workbook (2.3 MB)</em></div></a>
+      <a class="door wide" href="#proof"><span class="n">6</span><div><strong>Proof of attendance</strong><span>A record of the days you signed in on this phone, to download as a PDF for your office. Sign in for today first.</span><em>Open my attendance record</em></div></a>
     </div>
     <div class="note"><b>How we work.</b> Kgotla rules: brief presentations, then discussion, and everyone has a chance to speak. Two languages, Setswana le Sekgoa. Your council's own numbers in the exercises. Tests are recorded by code, not by name.</div>
     <div class="grid2">
@@ -149,7 +160,26 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding:12px 0 0;font-si
         <div class="row"><a class="btn secondary" id="reg-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div>
         <p class="code" id="reg-line" style="margin-top:12px"></p>
       </div>
-      <div class="row" style="margin-top:10px"><a class="btn" href="#pre" id="reg-next">Go to the Day 1 test</a><a class="btn secondary" href="#home">Back to the start</a></div>
+      <div class="row" style="margin-top:10px"><a class="btn" href="#pre" id="reg-next">Go to the Day 1 test</a><a class="btn secondary" href="#proof">Proof of attendance</a><a class="btn secondary" href="#home">Back to the start</a></div>
+    </div>
+  </section>
+
+  <section id="view-proof" class="view" hidden>
+    <p><a href="#home" class="muted">← Back</a></p>
+    <div class="bar"><p class="k">Attendance register · Your copy</p><h2>Proof of attendance</h2></div>
+    <div id="proof-empty" class="note" hidden><b>No sign-in is saved on this phone.</b> Sign in for today first, then come back to this page. If you signed in on another phone or on the paper register, ask the facilitator for a confirmation.<div class="row" style="margin-top:10px"><a class="btn" href="#register">Sign in for today</a></div></div>
+    <div id="proof-body" hidden>
+      <div id="proof-who-wrap" hidden><label for="proof-who">More than one person signed in on this phone. Whose record?</label><select id="proof-who"></select></div>
+      <div class="result">
+        <div class="kicker" style="color:var(--muted)">Record of attendance</div>
+        <p style="margin:8px 0 2px;font-size:20px;color:var(--ink)"><strong id="proof-name"></strong></p>
+        <p class="small muted" id="proof-inst" style="margin:0 0 10px"></p>
+        <div class="att" id="proof-rows"></div>
+        <p style="margin:12px 0 0"><strong id="proof-sum"></strong></p>
+        <div class="row" style="margin-top:12px"><button class="btn" type="button" id="proof-pdf">Download as PDF</button><a class="btn secondary" href="#register" id="proof-signin">Sign in for today</a></div>
+        <p class="small muted" id="proof-msg" style="margin-top:10px"></p>
+      </div>
+      <p class="small muted">This record lists the sign-ins made on this phone. The register kept by the facilitator is the official record, and each reference can be checked against it. It is not a certificate. If the download does not start, take a screenshot of this page.</p>
     </div>
   </section>
 
@@ -328,7 +358,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding:12px 0 0;font-si
     day3: { n: 3, short: "Day 3", long: "Day 3, Friday 4 December 2026", iso: "2026-12-04" }
   };
   var $ = function(id){ return document.getElementById(id); };
-  var views = { home: $("view-home"), register: $("view-register"), test: $("view-test"), notes: $("view-notes"), results: $("view-results") };
+  var views = { home: $("view-home"), register: $("view-register"), test: $("view-test"), notes: $("view-notes"), results: $("view-results"), proof: $("view-proof") };
   var mode = "pre", regDay = "day1";
   var toastT;
   function toast(msg){ var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("show"); }, 2200); }
@@ -360,6 +390,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding:12px 0 0;font-si
     else if (h === "day1" || h === "day2" || h === "day3"){ setupRegister(h); show("register"); }
     else if (h === "register"){ setupRegister(todayKey()); show("register"); }
     else if (h === "notes"){ show("notes"); }
+    else if (h === "proof"){ setupProof(); show("proof"); }
     else if (h === "results"){ show("results"); }
     else { show("home"); }
   }
@@ -504,6 +535,144 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding:12px 0 0;font-si
     if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ toast("Result line copied"); }, fallback); } else { fallback(); }
   });
 
+  // ---- proof of attendance: the participant's copy of the sign-ins saved on this phone
+  var HUB = { tag: "PAL", name: "Palapye Hub", dates: "2 to 4 December 2026", place: "Palapye", addr: "leslielets.github.io/palapye", file: "Palapye Hub Workshop" };
+  var W_REG = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584], W_BOLD = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+  function norm(v){ return String(v === undefined || v === null ? "" : v).replace(/\s+/g, " ").trim().toUpperCase(); }
+  function utf8(s){ return unescape(encodeURIComponent(s)); }
+  function refOf(dayN, code, name, inst, when){
+    var s = utf8([HUB.tag, "D" + dayN, norm(code), norm(name), norm(inst), norm(when)].join("|")), h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    var x = ("0000000" + h.toString(16)).slice(-8).toUpperCase();
+    return x.slice(0, 4) + "-" + x.slice(4);
+  }
+  function dayDate(k){ var p = DAYS[k].iso.split("-"), m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]; return p[2] + " " + m[parseInt(p[1], 10) - 1] + " " + p[0]; }
+  function attendance(){ var a = []; try { a = JSON.parse(lsGet("pal.attendance") || "[]"); } catch(e){} return Array.isArray(a) ? a : []; }
+  function people(){ var seen = {}, out = []; attendance().forEach(function(r){ if (!r || !r.name) return; var c = r.code || "", k = r.name + "|" + c; if (!seen[k]){ seen[k] = 1; out.push({ name: r.name, code: c }); } }); return out; }
+  function recordFor(person){
+    var all = attendance(), rows = [];
+    ["day1", "day2", "day3"].forEach(function(k){
+      var D = DAYS[k], mine = all.filter(function(r){ return r && r.day === D.short && r.name === person.name && (r.code || "") === person.code; });
+      if (!mine.length){ rows.push({ key: k, D: D, signed: false }); return; }
+      // the sign-in that reached the facilitator counts, so its reference matches a line in the register
+      var got = mine.filter(function(r){ return r.sent; }), pick = got[0] || mine[0], when = String(pick.when || "");
+      rows.push({ key: k, D: D, signed: true, when: when, time: when.slice(-5), onDay: when.indexOf(dayDate(k)) === 0, sent: got.length > 0, inst: pick.council || "", ref: refOf(D.n, pick.code, pick.name, pick.council, when) });
+    });
+    return rows;
+  }
+  function proofSummary(rows){
+    var on = rows.filter(function(r){ return r.signed && r.onDay; }).length, late = rows.filter(function(r){ return r.signed && !r.onDay; }).length;
+    return "Signed in on the day: " + on + " of 3 days." + (late ? " Late sign-ins: " + late + "." : "");
+  }
+  function signedText(r){ return !r.signed ? "No sign-in on this phone" : (r.onDay ? "Signed in at " + r.time : "Late sign-in, on " + r.when); }
+  var proofPerson = null;
+  function renderProof(person){
+    proofPerson = person; var rows = recordFor(person), tb = $("proof-rows"), inst = ""; tb.innerHTML = "";
+    rows.forEach(function(r){ if (r.signed && r.inst) inst = r.inst; });
+    $("proof-name").textContent = person.name; $("proof-inst").textContent = (inst ? inst + " · " : "") + HUB.name + ", " + HUB.dates;
+    rows.forEach(function(r){
+      function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+      var row = el("div", "att-row" + (r.signed ? "" : " none")), day = el("div", "att-day"), what = el("div", "att-what"), parts = r.D.long.replace(/ \d{4}$/, "").split(", ");
+      day.appendChild(el("b", "", parts[0])); day.appendChild(el("span", "", parts[1] || ""));
+      what.appendChild(el("span", "", signedText(r)));
+      if (r.signed){ what.appendChild(el("span", "pill " + (r.sent ? "ok" : "warn"), r.sent ? "Received" : "Not confirmed")); what.appendChild(el("span", "ref", "Ref " + r.ref)); }
+      row.appendChild(day); row.appendChild(what); tb.appendChild(row);
+    });
+    $("proof-sum").textContent = proofSummary(rows);
+    var inWorkshop = [DAYS.day1.iso, DAYS.day2.iso, DAYS.day3.iso].indexOf(isoToday()) >= 0;
+    $("proof-signin").hidden = !inWorkshop || rows.some(function(r){ return r.key === todayKey() && r.signed; });
+    $("proof-msg").textContent = "";
+  }
+  function setupProof(){
+    var ps = people();
+    $("proof-empty").hidden = ps.length > 0; $("proof-body").hidden = ps.length === 0;
+    if (!ps.length) return;
+    var sel = $("proof-who"), last = attendance().slice(-1)[0], idx = 0; sel.innerHTML = "";
+    ps.forEach(function(p, i){ var o = document.createElement("option"); o.value = String(i); o.textContent = p.name; sel.appendChild(o); if (last && p.name === last.name && p.code === (last.code || "")) idx = i; });
+    sel.value = String(idx); $("proof-who-wrap").hidden = ps.length < 2;
+    renderProof(ps[idx]);
+  }
+  $("proof-who").addEventListener("change", function(){ var ps = people(); renderProof(ps[parseInt($("proof-who").value, 10) || 0] || ps[0]); });
+
+  // a one-page PDF written by hand: two standard fonts, text, rules and filled boxes
+  var CP = { 8211: 150, 8212: 151, 8216: 145, 8217: 146, 8220: 147, 8221: 148, 8226: 149, 8230: 133, 352: 138, 353: 154, 381: 142, 382: 158 };
+  function ansi(s){ var out = "", i, c; s = String(s); for (i = 0; i < s.length; i++){ c = s.charCodeAt(i); if (c < 32) c = 32; else if (c > 126 && !(c >= 160 && c <= 255)) c = CP[c] || 63; out += String.fromCharCode(c); } return out; }
+  function pdfStr(s){ return ansi(s).replace(/[\\()]/g, function(ch){ return "\\" + ch; }); }
+  function textW(s, size, bold){ var t = ansi(s), w = 0, i, c, T = bold ? W_BOLD : W_REG; for (i = 0; i < t.length; i++){ c = t.charCodeAt(i); w += (c >= 32 && c <= 126) ? T[c - 32] : (c === 183 ? 278 : (bold ? 611 : 556)); } return w * size / 1000; }
+  function wrapText(s, size, bold, maxW){ var words = String(s).split(/\s+/), lines = [], cur = ""; words.forEach(function(w){ var t = cur ? cur + " " + w : w; if (cur && textW(t, size, bold) > maxW){ lines.push(cur); cur = w; } else cur = t; }); if (cur) lines.push(cur); return lines; }
+  function proofPdf(person){
+    var PW = 595.28, PH = 841.89, L = 56, R = PW - 56, o = [], rows = recordFor(person), prof = profile(), inst = "", role = "";
+    rows.forEach(function(r){ if (r.signed && r.inst) inst = r.inst; });
+    if (prof && prof.name === person.name) role = prof.role === "Other" ? (prof.title || "") : (prof.role || "");
+    function n(v){ return (Math.round(v * 100) / 100).toString(); }
+    function txt(x, y, s, size, bold, g, sp){ o.push("BT /" + (bold ? "F2" : "F1") + " " + n(size) + " Tf " + n(g) + " g " + n(sp || 0) + " Tc " + n(x) + " " + n(PH - y) + " Td (" + pdfStr(s) + ") Tj ET"); }
+    function box(x, y, w, h, g){ o.push(n(g) + " g " + n(x) + " " + n(PH - y - h) + " " + n(w) + " " + n(h) + " re f"); }
+    function rule(x1, x2, y, g){ o.push(n(g) + " G 0.6 w " + n(x1) + " " + n(PH - y) + " m " + n(x2) + " " + n(PH - y) + " l S"); }
+    function fit(s, size, bold, maxW){ var w = textW(s, size, bold); return w > maxW ? size * maxW / w : size; }
+    // title band
+    box(0, 0, PW, 132, 0.04);
+    txt(L, 42, "CAPACITY-BUILDING WORKSHOP: LOCAL AUTHORITY HUB WORKSHOPS", 7.5, true, 0.62, 1.1);
+    txt(L, 74, "Record of attendance", 25, true, 1);
+    txt(L, 95, "Raising capital through municipal bonds: accessing capital through the capital markets", 10, false, 0.78);
+    txt(L, 115, HUB.name + "  ·  " + HUB.dates + "  ·  " + HUB.place, 10, true, 1);
+    // participant
+    txt(L, 166, "PARTICIPANT", 7.5, true, 0.45, 1.1);
+    txt(L, 190, person.name, fit(person.name, 19, true, R - L), true, 0.04);
+    var y = 208;
+    if (inst){ txt(L, y, "Council or institution: " + inst, fit("Council or institution: " + inst, 10.5, false, R - L), false, 0.2); y += 15; }
+    if (role){ txt(L, y, "Position: " + role, fit("Position: " + role, 10.5, false, R - L), false, 0.2); y += 15; }
+    // table
+    y += 16; var X = [L, 222, 368, 462], heads = ["DAY", "SIGNED IN", "REGISTER", "REFERENCE"];
+    box(L, y, R - L, 20, 0.86);
+    heads.forEach(function(h, i){ txt(X[i] + 6, y + 13.5, h, 7.5, true, 0.25, 0.8); });
+    y += 20;
+    rows.forEach(function(r){
+      var day = r.D.long.replace(/ \d{4}$/, ""), reg = !r.signed ? "" : (r.sent ? "Received" : "Not confirmed");
+      txt(X[0] + 6, y + 16.5, day, fit(day, 9.5, r.signed, X[1] - X[0] - 10), r.signed, r.signed ? 0.04 : 0.45);
+      txt(X[1] + 6, y + 16.5, signedText(r), fit(signedText(r), 9.5, false, X[2] - X[1] - 10), false, r.signed ? 0.15 : 0.45);
+      txt(X[2] + 6, y + 16.5, reg, 9.5, false, 0.15);
+      txt(X[3] + 6, y + 16.5, r.signed ? r.ref : "", 9.5, false, 0.15);
+      y += 26; rule(L, R, y, 0.78);
+    });
+    y += 26; txt(L, y, proofSummary(rows), 11.5, true, 0.04);
+    // what the record is
+    y += 26;
+    wrapText("This record lists the sign-ins made on the participant's phone in the workshop's online attendance register. A sign-in marked Received was delivered to the facilitator at the time shown. The register kept by the facilitator is the official record of attendance, and each reference above can be checked against it. This record is not a certificate.", 9.5, false, R - L).forEach(function(line){ txt(L, y, line, 9.5, false, 0.25); y += 13.5; });
+    y += 14; txt(L, y, "Ministry of Local Government and Traditional Affairs  ·  UNDP Joint Justice-Prosperity Project", 9, false, 0.35);
+    y += 13.5; txt(L, y, "Facilitator: Leslie Lesego Letsogile, FCMA, CGMA, National Consultant", 9, false, 0.35);
+    // footer
+    var all = refOf(0, person.code, person.name, inst, rows.map(function(r){ return r.signed ? r.ref : "-"; }).join(" ")), made = "Generated on " + stamp() + " from " + HUB.addr, rr = "Record reference " + all;
+    rule(L, R, PH - 58, 0.78);
+    txt(L, PH - 44, made, 8, false, 0.45); txt(R - textW(rr, 8, false), PH - 44, rr, 8, false, 0.45);
+    var ops = o.join("\n"), objs = [], i;
+    objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+    objs[2] = "<< /Type /Pages /Kids [3 0 R] /Count 1 >>";
+    objs[3] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PW + " " + PH + "] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>";
+    objs[4] = "<< /Length " + ops.length + " >>\nstream\n" + ops + "\nendstream";
+    objs[5] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+    objs[6] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+    var d = new Date(), dd = "" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+    objs[7] = "<< /Title (" + pdfStr("Record of attendance: " + HUB.name + ", " + HUB.dates) + ") /Creator (" + pdfStr(HUB.addr) + ") /CreationDate (D:" + dd + ") >>";
+    var out = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n", offs = [];
+    for (i = 1; i <= 7; i++){ offs[i] = out.length; out += i + " 0 obj\n" + objs[i] + "\nendobj\n"; }
+    var xref = out.length;
+    out += "xref\n0 8\n0000000000 65535 f \n";
+    for (i = 1; i <= 7; i++) out += ("0000000000" + offs[i]).slice(-10) + " 00000 n \n";
+    out += "trailer\n<< /Size 8 /Root 1 0 R /Info 7 0 R >>\nstartxref\n" + xref + "\n%%EOF\n";
+    var bytes = new Uint8Array(out.length); for (i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+    return bytes;
+  }
+  $("proof-pdf").addEventListener("click", function(){
+    if (!proofPerson) return;
+    try {
+      var blob = new Blob([proofPdf(proofPerson)], { type: "application/pdf" }), url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = HUB.file + " - Attendance record - " + proofPerson.name.replace(/[^A-Za-z0-9 .'-]+/g, " ").replace(/\s+/g, " ").trim() + ".pdf";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 60000);
+      $("proof-msg").textContent = "Your record is downloading. Look in Downloads or in the Files app.";
+    } catch(e){ $("proof-msg").textContent = "The download did not work on this phone. Take a screenshot of this page instead."; }
+  });
+
   // ---- facilitator records
   $("unlock").addEventListener("click", function(){ if (($("pass").value || "").trim().toUpperCase() === PASS){ $("gate").hidden = true; $("results-tool").hidden = false; } else { $("gate-msg").textContent = "That passcode is not right."; } });
   var recs = [];
@@ -525,7 +694,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding:12px 0 0;font-si
     ["D1", "D2", "D3"].forEach(function(d){
       var a = recs.filter(function(r){ return r.kind === "ATT" && r.day === d; });
       html += "<h3>Attendance " + d.replace("D", "Day ") + " (" + a.length + ")</h3>";
-      if (a.length){ html += "<div class='scroll'><table><thead><tr><th>#</th><th>Name</th><th>Council</th><th>Position</th><th>Mobile</th><th>Email</th><th>Code</th><th>Time</th></tr></thead><tbody>"; a.forEach(function(r, i){ html += "<tr><td>" + (i + 1) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.council) + "</td><td>" + esc(r.role) + "</td><td>" + esc(r.phone) + "</td><td>" + esc(r.email) + "</td><td>" + esc(r.code) + "</td><td>" + esc(r.when) + "</td></tr>"; }); html += "</tbody></table></div>"; }
+      if (a.length){ html += "<div class='scroll'><table><thead><tr><th>#</th><th>Name</th><th>Council</th><th>Position</th><th>Mobile</th><th>Email</th><th>Code</th><th>Time</th><th>Ref</th></tr></thead><tbody>"; a.forEach(function(r, i){ html += "<tr><td>" + (i + 1) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.council) + "</td><td>" + esc(r.role) + "</td><td>" + esc(r.phone) + "</td><td>" + esc(r.email) + "</td><td>" + esc(r.code) + "</td><td>" + esc(r.when) + "</td><td>" + refOf(String(r.day).replace("D", ""), r.code, r.name, r.council, r.when) + "</td></tr>"; }); html += "</tbody></table></div>"; }
     });
     var t = recs.filter(function(r){ return r.kind !== "ATT"; });
     html += "<h3>Test results (" + t.length + ")</h3>";
